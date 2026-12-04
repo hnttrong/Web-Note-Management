@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('note_locks', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('note_id')->unique();
+            $table->foreignUuid('note_id')->unique()->constrained('notes')->cascadeOnDelete();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
             $table->string('password_hash');
             $table->uuid('revision');

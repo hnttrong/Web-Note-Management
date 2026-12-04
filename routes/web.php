@@ -24,7 +24,7 @@ Route::middleware('guest')->group(function (): void {
 });
 
 Route::middleware('auth')->group(function (): void {
-    Route::view('/home', 'home')->name('home');
+    Route::view('/home', 'member2.index')->name('home');
     Route::post('/logout', [SessionController::class, 'destroy'])->name('logout');
     Route::get('/email/verify', fn () => redirect()->route('home'))->name('verification.notice');
     Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
@@ -57,3 +57,5 @@ Route::middleware('auth')->group(function (): void {
     Route::put('/notes/{note}/lock', [NoteLockController::class, 'update'])->middleware('throttle:5,1')->name('notes.lock.update');
     Route::delete('/notes/{note}/lock', [NoteLockController::class, 'destroy'])->middleware('throttle:5,1')->name('notes.lock.destroy');
 });
+
+require __DIR__.'/member2.php';

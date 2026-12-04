@@ -36,7 +36,10 @@
     </div>
 @endif
 <p class="footnote"><a href="{{ route('home') }}">← Quay về trang chủ</a></p>
-<script>
+<script type="module">
+import {load,store} from "/member2-assets/offline-db.js";
+const accountId = @json(auth()->id());
+const noteId = @json($noteId);
 document.querySelectorAll('[data-lock-form]').forEach((form) => {
     form.addEventListener('submit', async (event) => {
         event.preventDefault();
@@ -45,6 +48,12 @@ document.querySelectorAll('[data-lock-form]').forEach((form) => {
         const button = form.querySelector('button[type="submit"]');
         button.disabled = true;
         try {
+            const local = await load(`user:${accountId}`);
+            if (local) {
+                if ((local.pending || []).some(([id]) => id === noteId)) throw new Error('Hãy đồng bộ bản nháp ghi chú trước khi đổi bảo vệ.');
+                local.notes = (local.notes || []).filter(n => n.id !== noteId);
+                await store(`user:${accountId}`, local);
+            }
             const response = await fetch(form.action, {
                 method: form.dataset.method || 'POST',
                 headers: { 'Content-Type': 'application/json', 'Accept': 'application/json', 'X-CSRF-TOKEN': payload._token },
@@ -58,7 +67,7 @@ document.querySelectorAll('[data-lock-form]').forEach((form) => {
             feedback.hidden = false;
             feedback.textContent = form.action.endsWith('/unlock') ? 'Đã mở khóa trong phiên này. Bạn có thể quay lại ghi chú.' : 'Đã cập nhật bảo vệ ghi chú.';
             form.reset();
-            if (!form.action.endsWith('/unlock')) window.location.reload();
+            if (form.action.endsWith('/unlock')) window.location.assign(@json(route('home', ['note' => $noteId], false))); else window.location.reload();
         } catch (error) {
             feedback.hidden = false;
             feedback.textContent = error.message;
