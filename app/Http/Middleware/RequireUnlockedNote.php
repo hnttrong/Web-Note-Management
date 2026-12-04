@@ -20,7 +20,7 @@ class RequireUnlockedNote
     public function handle(Request $request, Closure $next): Response
     {
         $routeNote = $request->route('note');
-        $noteId = $routeNote instanceof Model ? (int) $routeNote->getKey() : (int) $routeNote;
+        $noteId = $routeNote instanceof Model ? (string) $routeNote->getKey() : (string) $routeNote;
         $this->access->assertUnlocked($request, $noteId);
 
         return $next($request);

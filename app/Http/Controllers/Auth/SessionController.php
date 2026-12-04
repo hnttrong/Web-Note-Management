@@ -33,12 +33,15 @@ class SessionController extends Controller
         return redirect()->intended(route('home'));
     }
 
-    public function destroy(Request $request): RedirectResponse
+    public function destroy(Request $request): RedirectResponse|\Illuminate\Http\JsonResponse
     {
         Auth::logout();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('login');
+        if ($request->expectsJson()) {
+            return response()->json(['logged_out' => true])->header('Clear-Site-Data', '"cache", "storage"');
+        }
+        return redirect()->route('login')->header('Clear-Site-Data', '"cache", "storage"');
     }
 }

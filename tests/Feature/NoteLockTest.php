@@ -5,28 +5,18 @@ namespace Tests\Feature;
 use App\Http\Middleware\RequireUnlockedNote;
 use App\Models\NoteLock;
 use App\Models\User;
-use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Foundation\Testing\LazilyRefreshDatabase;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Route;
-use Illuminate\Support\Facades\Schema;
 use Tests\TestCase;
 
 class NoteLockTest extends TestCase
 {
     use LazilyRefreshDatabase;
 
-    private function noteFor(User $user): int
+    private function noteFor(User $user): string
     {
-        if (! Schema::hasTable('notes')) {
-            Schema::create('notes', function (Blueprint $table): void {
-                $table->id();
-                $table->foreignId('user_id');
-            });
-        }
-
-        return DB::table('notes')->insertGetId(['user_id' => $user->id]);
+        return \App\Models\Note::create(['id' => (string) \Illuminate\Support\Str::uuid(), 'user_id' => $user->id, 'title' => 'Private', 'content' => 'Secret', 'version' => 1])->id;
     }
 
     public function test_each_view_edit_and_delete_requires_unlock_after_setting_password(): void

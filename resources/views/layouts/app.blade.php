@@ -14,7 +14,7 @@
                 <a href="{{ route('home') }}">Trang chủ</a>
                 <a href="{{ route('labels.index') }}">Nhãn</a>
                 <a href="{{ route('profile.show') }}">Hồ sơ</a>
-                <form action="{{ route('logout') }}" method="post">@csrf<button type="submit" class="link-button">Đăng xuất</button></form>
+                <form id="accountLogout" action="{{ route('logout') }}" method="post">@csrf<button type="submit" class="link-button">Đăng xuất</button></form>
             </nav>
         @endauth
     </header>
@@ -33,5 +33,20 @@
         @endif
         @yield('content')
     </main>
+@auth
+<script type="module">
+import {load,clear} from '/member2-assets/offline-db.js';
+const form = document.getElementById('accountLogout');
+form?.addEventListener('submit', async e => {
+  e.preventDefault();
+  try {
+    const local = await load('user:{{ auth()->id() }}');
+    if (local?.pending?.length) { alert('Hãy đồng bộ ghi chú trước khi đăng xuất.'); return; }
+    await clear();
+    form.submit();
+  } catch { alert('Không thể xóa dữ liệu cục bộ. Vui lòng thử lại.'); }
+});
+</script>
+@endauth
 </body>
 </html>

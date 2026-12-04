@@ -22,7 +22,9 @@ class NoteLockFactory extends Factory
     {
         return [
             'user_id' => User::factory(),
-            'note_id' => fake()->unique()->numberBetween(1, 10000000),
+            'note_id' => function (array $attributes) {
+                return \App\Models\Note::create(['id' => (string) Str::uuid(), 'user_id' => $attributes['user_id'], 'title' => 'Private note', 'content' => '', 'version' => 1])->id;
+            },
             'password_hash' => Hash::make('note-password'),
             'revision' => Str::uuid()->toString(),
         ];
