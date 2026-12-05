@@ -76,11 +76,30 @@ class Member2Controller
 
     private function data(Note $note, bool $reveal = false): array
     {
-        $locked = $note->noteLock()->exists();
+        $locked = $note->relationLoaded('noteLock')
+            ? $note->noteLock !== null
+            : $note->noteLock()->exists();
         $redact = $locked && ! $reveal;
         $uid = (int) auth()->id();
         $owner = (int) $note->user_id === $uid;
-        $share = $owner ? null : $note->shares()->where('shared_with', $uid)->first();
+        $share = $owner
+            ? null
+            : ($note->relationLoaded('shares')
+                ? $note->shares->firstWhere('shared_with', $uid)
+                : $note->shares()->where('shared_with', $uid)->first());
+        $labels = $owner
+            ? ($note->relationLoaded('labels')
+                ? $note->labels->where('user_id', $uid)->map->only(['id', 'name'])->values()->all()
+                : $note->labels()->where('labels.user_id', $uid)->get(['labels.id', 'labels.name'])->toArray())
+            : [];
+        $images = $redact
+            ? []
+            : ($note->relationLoaded('images') ? $note->images : $note->images()->get())
+                ->map(fn ($image) => [
+                    'id' => $image->id,
+                    'name' => $image->name,
+                    'url' => "/member2/api/notes/{$note->id}/images/{$image->id}",
+                ])->all();
 
         return [
             'id' => $note->id,
@@ -92,18 +111,14 @@ class Member2Controller
             'updated_at' => $note->updated_at->toISOString(),
             'locked' => $locked,
             'pinned_at' => $note->pinned_at?->toISOString(),
-             'shared' => ! $owner || $note->shares()->exists(),
+            'shared' => ! $owner || ($note->relationLoaded('shares')
+                ? $note->shares->isNotEmpty()
+                : $note->shares()->exists()),
             'permission' => $owner ? 'owner' : ($share?->permission ?? 'view'),
             'shared_by_name' => $owner ? null : $note->user?->name,
             'shared_at' => $share?->created_at?->toISOString(),
-            'labels' => $owner ? $note->labels()->where('labels.user_id', $uid)->get(['labels.id','labels.name'])->toArray() : [],
-            'images' => $redact
-                ? []
-                : $note->images()->get()->map(fn ($image) => [
-                    'id' => $image->id,
-                    'name' => $image->name,
-                    'url' => "/member2/api/notes/{$note->id}/images/{$image->id}",
-                ])->all(),
+            'labels' => $labels,
+            'images' => $images,
         ];
     }
 
@@ -141,6 +156,13 @@ class Member2Controller
                 $q->whereHas('shares', fn ($q) => $q->where('shared_with', $uid))->whereDoesntHave('noteLock');
             });
         })
+            ->with([
+                'noteLock',
+                'shares',
+                'user:id,name',
+                'labels' => fn ($query) => $query->where('labels.user_id', $uid),
+                'images',
+            ])
             ->latest('updated_at')
             ->get()
             ->map(fn ($note) => $this->data($note));
