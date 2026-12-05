@@ -1,3 +1,107 @@
-.shared-nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px max(22px,calc((100% - 1120px)/2));background:#fff;border-bottom:1px solid #dce2d9;position:sticky;top:0;z-index:20;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5;box-sizing:border-box;color:#24352f}
-.shared-nav .shared-brand{display:flex;align-items:center;gap:9px;white-space:nowrap;font-size:23px;font-weight:750;letter-spacing:-1px;color:#24352f;text-decoration:none}.shared-mark{display:grid;place-items:center;background:#294c3e;color:#fff;width:35px;height:35px;border-radius:11px;font-size:21px}
-.shared-nav nav{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:12px;font-size:13px;color:#24352f}.shared-nav nav a,.shared-nav nav button,.shared-action{display:inline-flex;align-items:center;justify-content:center;background:#fff;border:1px solid #dce2d9;border-radius:9px;padding:10px 15px;font:inherit;font-size:14px;font-weight:650;color:#30483e;text-decoration:none;white-space:nowrap;cursor:pointer}.shared-nav nav a:hover,.shared-nav nav button:hover,.shared-action:hover{background:#edf2ec;text-decoration:none;color:#294c3e}.shared-nav nav a[aria-current=page]{background:#edf2ec;border-color:#92ac98}.shared-nav nav form{margin:0}.shared-nav .shared-connection,.shared-connection{padding:6px 10px;border-radius:20px;background:#e6efe5;color:#315940;white-space:nowrap;font-size:13px}.shared-connection.offline{background:#fff0d5;color:#805816}.shared-nav [hidden]{display:none!important}@media(max-width:720px){.shared-nav{flex-wrap:wrap;gap:10px;padding:12px 16px}.shared-nav nav{justify-content:flex-start;gap:6px}.shared-nav nav a,.shared-nav nav button{padding:7px 10px;font-size:13px}.shared-nav #account{display:none}}
+.shared-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px max(22px,calc((100% - 1120px)/2));
+    background: #fff;
+    border-bottom: 1px solid #dce2d9;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    font-family: Inter,system-ui,-apple-system,Segoe UI,sans-serif;
+    line-height: 1.5;
+    box-sizing: border-box;
+    color: #24352f;
+}
+.shared-nav .shared-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    white-space: nowrap;
+    font-size: 23px;
+    font-weight: 750;
+    letter-spacing: -1px;
+    color: #24352f;
+    text-decoration: none;
+}
+.shared-mark {
+    display: grid;
+    place-items: center;
+    background: #294c3e;
+    color: #fff;
+    width: 35px;
+    height: 35px;
+    border-radius: 11px;
+    font-size: 21px;
+}
+.shared-nav nav {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 13px;
+    color: #24352f;
+}
+.shared-nav nav a,.shared-nav nav button,.shared-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border: 1px solid #dce2d9;
+    border-radius: 9px;
+    padding: 10px 15px;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 650;
+    color: #30483e;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+.shared-nav nav a:hover,.shared-nav nav button:hover,.shared-action:hover {
+    background: #edf2ec;
+    text-decoration: none;
+    color: #294c3e;
+}
+.shared-nav nav a[aria-current=page] {
+    background: #edf2ec;
+    border-color: #92ac98;
+}
+.shared-nav nav form {
+    margin: 0;
+}
+.shared-nav .shared-connection,.shared-connection {
+    padding: 6px 10px;
+    border-radius: 20px;
+    background: #e6efe5;
+    color: #315940;
+    white-space: nowrap;
+    font-size: 13px;
+}
+.shared-connection.offline {
+    background: #fff0d5;
+    color: #805816;
+}
+.shared-nav [hidden] {
+    display: none!important;
+}
+@media(max-width:720px) {
+    .shared-nav {
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 12px 16px;
+    }
+    .shared-nav nav {
+        justify-content: flex-start;
+        gap: 6px;
+    }
+    .shared-nav nav a,.shared-nav nav button {
+        padding: 7px 10px;
+        font-size: 13px;
+    }
+    .shared-nav #account {
+        display: none;
+    }
+}
