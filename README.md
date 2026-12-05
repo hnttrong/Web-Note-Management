@@ -1,18 +1,14 @@
-STILLNOTE – ỨNG DỤNG QUẢN LÝ GHI CHÚ
+# STILLNOTE – ỨNG DỤNG QUẢN LÝ GHI CHÚ
+
 Đồ án cuối kỳ – Lập trình Web và Ứng dụng
 
-======================================================================
-1. THÔNG TIN TRUY CẬP
-======================================================================
+## 1. THÔNG TIN TRUY CẬP
 
-Website online: https://stillnote.id.vn
-Link GitHub: https://github.com/hnttrong/Web-Note-Management
+- Website online: https://stillnote.id.vn
+- Link GitHub: https://github.com/hnttrong/Web-Note-Management
+- Địa chỉ chạy trên máy cá nhân (local): http://127.0.0.1:8000
 
-Địa chỉ chạy trên máy cá nhân (local): http://127.0.0.1:8000
-
-======================================================================
-2. YÊU CẦU MÔI TRƯỜNG
-======================================================================
+## 2. YÊU CẦU MÔI TRƯỜNG
 
 - PHP 8.3 trở lên (khuyến nghị PHP 8.4).
 - Composer 2.x (https://getcomposer.org/).
@@ -33,12 +29,10 @@ Kiểm tra các công cụ đã được cài đặt bằng Terminal:
     node -v
     npm -v
 
-======================================================================
-3. CÀI ĐẶT DỰ ÁN LOCAL (WINDOWS)
-======================================================================
+## 3. CÀI ĐẶT DỰ ÁN LOCAL (WINDOWS)
 
-Bước 1: Giải nén mã nguồn
-------------------------
+### Bước 1: Giải nén mã nguồn
+
 Giải nén ZIP mã nguồn vào một thư mục trên máy tính. Mở thư mục
 chứa file artisan, composer.json và package.json bằng VS Code.
 Chọn Terminal > New Terminal. Tất cả các lệnh bên dưới được chạy
@@ -48,8 +42,8 @@ Sử dụng bản mã nguồn đã tích hợp bản vá chia sẻ và WebSocket
 Trong thư mục dự án phải có realtime/server.mjs, realtime/package.json
 và public/member2-assets/app.js.
 
-Bước 2: Cài đặt thư viện
------------------------
+### Bước 2: Cài đặt thư viện
+
 Chạy lần lượt:
 
     composer install
@@ -61,8 +55,8 @@ chưa có thư viện ws:
 
     npm install --prefix realtime
 
-Bước 3: Tạo cơ sở dữ liệu MySQL
-------------------------------
+### Bước 3: Tạo cơ sở dữ liệu MySQL
+
 1. Mở XAMPP Control Panel, nhấn Start ở MySQL.
 2. Nhấn Start ở Apache nếu cần sử dụng phpMyAdmin của XAMPP.
 3. Truy cập http://localhost/phpmyadmin (đổi cổng nếu đã cấu hình khác).
@@ -72,8 +66,8 @@ Bước 3: Tạo cơ sở dữ liệu MySQL
 Có thể dùng công cụ quản lý MySQL khác để tạo database tương đương.
 Không cần nhập dữ liệu SQL thủ công; Laravel sẽ tạo bảng bằng migration.
 
-Bước 4: Tạo và cấu hình file .env
---------------------------------
+### Bước 4: Tạo và cấu hình file .env
+
 Nếu chưa có file .env, sao chép .env.example thành .env.
 
 Windows PowerShell:
@@ -106,8 +100,8 @@ Mở .env bằng VS Code, sửa các thông số sau cho đúng máy local:
 Nếu MySQL có mật khẩu hoặc cổng khác 3306, điền giá trị tương ứng.
 Không dùng thông tin đăng nhập database của hosting cho bản local.
 
-Bước 5: Khởi tạo Laravel
------------------------
+### Bước 5: Khởi tạo Laravel
+
 Chỉ chạy lệnh sau nếu APP_KEY trong .env đang trống:
 
     php artisan key:generate
@@ -124,9 +118,10 @@ Nếu storage:link báo liên kết đã tồn tại và đang trỏ đúng thư
 storage/app/public thì không cần tạo lại. Nếu Windows không cho tạo
 liên kết, mở Terminal với quyền phù hợp hoặc bật Developer Mode.
 
-Bước 6: Cấu hình email xác minh và quên mật khẩu
-------------------------------------------------
+### Bước 6: Cấu hình email xác minh và quên mật khẩu
+
 Dùng một tài khoản Gmail làm địa chỉ gửi thư:
+
 1. Bật xác minh 2 bước tại https://myaccount.google.com/security
 2. Tạo mật khẩu ứng dụng tại https://myaccount.google.com/apppasswords
 3. Chạy lệnh:
@@ -148,8 +143,8 @@ Nếu chưa cấu hình SMTP, không thể kiểm thử gửi email thật. Webs
 online sử dụng cấu hình gửi thư riêng của hosting.
 Không đưa file .env, mật khẩu Gmail hay khóa xác thực lên GitHub.
 
-Bước 7: Cấu hình WebSocket local
---------------------------------
+### Bước 7: Cấu hình WebSocket local
+
 Kiểm tra APP_URL=http://127.0.0.1:8000 trong .env trước khi chạy:
 
     php artisan optimize:clear
@@ -164,9 +159,7 @@ Lệnh sẽ tự lưu REALTIME_URL, REALTIME_SECRET và REALTIME_ORIGIN vào
 Luôn truy cập bằng 127.0.0.1:8000 để khớp APP_URL và origin WebSocket.
 Không sử dụng địa chỉ WebSocket local cho website HTTPS online.
 
-======================================================================
-4. CHẠY ỨNG DỤNG LOCAL
-======================================================================
+## 4. CHẠY ỨNG DỤNG LOCAL
 
 Bảo đảm MySQL đang chạy. Mở các Terminal riêng biệt trong VS Code,
 tất cả đều ở thư mục chứa artisan.
@@ -201,11 +194,10 @@ Laravel và đăng nhập đúng tài khoản.
 Ở những lần sử dụng sau, chỉ cần bật MySQL và chạy lại các Terminal
 ở mục 4; không cần tạo database, APP_KEY hay cài đặt thư viện lại.
 
-======================================================================
-5. KIỂM TRA CHỨC NĂNG LOCAL
-======================================================================
+## 5. KIỂM TRA CHỨC NĂNG LOCAL
 
-5.1. Kiểm tra chia sẻ và WebSocket
+### 5.1. Kiểm tra chia sẻ và WebSocket
+
 - Tạo hai tài khoản A và B, xác minh email.
 - Đăng nhập A trên Chrome thường, B trên Chrome ẩn danh.
 - A tạo ghi chú không khóa, chờ lưu xong, chọn Chia sẻ.
@@ -219,14 +211,16 @@ Laravel và đăng nhập đúng tài khoản.
   WebSocket vì ứng dụng có cơ chế HTTP dự phòng.
 - Thử đổi quyền B thành chỉ đọc hoặc thu hồi quyền để kiểm tra.
 
-5.2. Kiểm tra offline
+### 5.2. Kiểm tra offline
+
 - Mở một ghi chú cá nhân không khóa khi đang có mạng.
 - F12 > Network > chọn Offline.
 - Chỉnh sửa nội dung, kiểm tra trạng thái lưu trên thiết bị.
 - Chọn lại No throttling, chờ đồng bộ, tải lại trang và kiểm tra.
 - Ghi chú được chia sẻ cần có kết nối mạng để kiểm tra quyền truy cập.
 
-5.3. Kiểm thử tự động (không bắt buộc để khởi động ứng dụng)
+### 5.3. Kiểm thử tự động (không bắt buộc để khởi động ứng dụng)
+
 - Chỉ chạy trên local, không chạy trên database hosting.
 - Cấu hình phpunit.xml sử dụng SQLite trong bộ nhớ; cần pdo_sqlite.
 
@@ -234,9 +228,7 @@ Laravel và đăng nhập đúng tài khoản.
     php artisan test
     node --test realtime/relay.test.mjs
 
-======================================================================
-6. XỬ LÝ MỘT SỐ LỖI THƯỜNG GẶP
-======================================================================
+## 6. XỬ LÝ MỘT SỐ LỖI THƯỜNG GẶP
 
 - Không tìm thấy php, composer, node hoặc npm: kiểm tra cài đặt và PATH,
   sau đó mở lại Terminal.
@@ -253,5 +245,3 @@ Laravel và đăng nhập đúng tài khoản.
 - Giao diện chưa cập nhật: nhấn Ctrl+F5. Nếu cần, mở F12 > Application
   > Service Workers > Unregister rồi tải lại. Không xóa IndexedDB
   hoặc toàn bộ dữ liệu trình duyệt khi còn ghi chú chưa đồng bộ.
-
-======================================================================
