@@ -2,17 +2,7 @@ STILLNOTE – ỨNG DỤNG QUẢN LÝ GHI CHÚ
 Đồ án cuối kỳ – Lập trình Web và Ứng dụng
 
 ======================================================================
-1. THÔNG TIN TRUY CẬP
-======================================================================
-
-Website online: https://stillnote.id.vn
-Link GitHub:
-Link video demo:
-
-Địa chỉ chạy trên máy cá nhân (local): http://127.0.0.1:8000
-
-======================================================================
-2. YÊU CẦU MÔI TRƯỜNG
+1. YÊU CẦU MÔI TRƯỜNG
 ======================================================================
 
 - PHP 8.3 trở lên (khuyến nghị PHP 8.4).
@@ -35,7 +25,7 @@ Kiểm tra các công cụ đã được cài đặt bằng Terminal:
     npm -v
 
 ======================================================================
-3. CÀI ĐẶT DỰ ÁN LOCAL (WINDOWS)
+2. CÀI ĐẶT DỰ ÁN LOCAL (WINDOWS)
 ======================================================================
 
 Bước 1: Giải nén mã nguồn
@@ -174,7 +164,7 @@ Luôn truy cập bằng 127.0.0.1:8000 để khớp APP_URL và origin WebSocket
 Không sử dụng địa chỉ WebSocket local cho website HTTPS online.
 
 ======================================================================
-4. CHẠY ỨNG DỤNG LOCAL
+3. CHẠY ỨNG DỤNG LOCAL
 ======================================================================
 
 Bảo đảm MySQL đang chạy. Mở các Terminal riêng biệt trong VS Code,
@@ -211,7 +201,7 @@ Laravel và đăng nhập đúng tài khoản.
 ở mục 4; không cần tạo database, APP_KEY hay cài đặt thư viện lại.
 
 ======================================================================
-5. KIỂM TRA CHỨC NĂNG LOCAL
+4. KIỂM TRA CHỨC NĂNG LOCAL
 ======================================================================
 
 5.1. Kiểm tra chia sẻ và WebSocket
@@ -244,7 +234,7 @@ Laravel và đăng nhập đúng tài khoản.
     node --test realtime/relay.test.mjs
 
 ======================================================================
-6. XỬ LÝ MỘT SỐ LỖI THƯỜNG GẶP
+5. XỬ LÝ MỘT SỐ LỖI THƯỜNG GẶP
 ======================================================================
 
 - Không tìm thấy php, composer, node hoặc npm: kiểm tra cài đặt và PATH,
