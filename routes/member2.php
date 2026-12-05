@@ -18,6 +18,9 @@ Route::prefix('member2/api')
         Route::get('/session', [Member2::class, 'session']);
 
         Route::middleware('auth')->group(function () {
+            Route::get('/notifications', [\App\Http\Controllers\NotificationController::class, 'index']);
+            Route::patch('/notifications/read-all', [\App\Http\Controllers\NotificationController::class, 'markAllAsRead']);
+            Route::patch('/notifications/{notification}/read', [\App\Http\Controllers\NotificationController::class, 'markAsRead']);
             Route::get('/notes', [Member2::class, 'index']);
             Route::post('/notes', [Member2::class, 'create']);
             Route::get('/notes/{note}/shares', [\App\Http\Controllers\NoteShareController::class, 'index']);

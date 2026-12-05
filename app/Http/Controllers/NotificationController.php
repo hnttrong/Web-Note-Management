@@ -34,7 +34,7 @@ class NotificationController extends Controller
      */
     public function markAsRead(Notification $notification)
     {
-        if ($notification->user_id !== Auth::id()) {
+        if ((int) $notification->user_id !== (int) Auth::id()) {
             return response()->json(['status' => 'error', 'message' => 'Không có quyền truy cập'], 403);
         }
 

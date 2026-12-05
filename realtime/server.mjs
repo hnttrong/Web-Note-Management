@@ -39,7 +39,8 @@ function ticket(value,requested){
     }catch{return null;}
 }
 const send=(ws,data)=>{if(ws.readyState===WebSocket.OPEN)ws.send(JSON.stringify(data));};
-function leave(ws){const id=ws.identity?.noteId;if(!id)return;const room=rooms.get(id);room?.delete(ws);if(!room?.size)rooms.delete(id);ws.identity=null;}
+function presence(id){const room=rooms.get(id);if(!room)return;const count=new Set([...room].filter(c=>c.identity?.exp>Date.now()/1000).map(c=>c.identity.userId)).size;for(const peer of room)send(peer,{type:'presence',count});}
+function leave(ws){const id=ws.identity?.noteId;if(!id)return;const room=rooms.get(id);room?.delete(ws);if(!room?.size)rooms.delete(id);else presence(id);ws.identity=null;}
 wss.on('connection',ws=>{
     ws.alive=true;ws.lastChange=0;
     const joinTimeout=setTimeout(()=>{if(!ws.identity)ws.close(1008,'Ticket required');},10000);
@@ -57,7 +58,7 @@ wss.on('connection',ws=>{
             if(!rooms.has(identity.noteId))rooms.set(identity.noteId,new Set());
             rooms.get(identity.noteId).add(ws);
             expires=setTimeout(()=>ws.close(1000,'Renew ticket'),Math.max(100,identity.exp*1000-Date.now()));
-            send(ws,{type:'joined'});return;
+            send(ws,{type:'joined'});presence(identity.noteId);return;
         }
         const identity=ws.identity;
         if(!identity||identity.exp<=Date.now()/1000)return;
