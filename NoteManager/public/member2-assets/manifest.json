@@ -1,0 +1,18 @@
+{
+  "name": "Stillnote — Ghi chú",
+  "short_name": "Stillnote",
+  "id": "/",
+  "start_url": "/home",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f5f6f2",
+  "theme_color": "#294c3e",
+  "icons": [
+    {
+      "src": "/member2-assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
