@@ -6,8 +6,7 @@ STILLNOTE – ỨNG DỤNG QUẢN LÝ GHI CHÚ
 ======================================================================
 
 Website online: https://stillnote.id.vn
-Link GitHub:
-Link video demo:
+Link GitHub: https://github.com/hnttrong/Web-Note-Management
 
 Địa chỉ chạy trên máy cá nhân (local): http://127.0.0.1:8000
 
@@ -48,14 +47,6 @@ Chọn Terminal > New Terminal. Tất cả các lệnh bên dưới được ch�
 Sử dụng bản mã nguồn đã tích hợp bản vá chia sẻ và WebSocket.
 Trong thư mục dự án phải có realtime/server.mjs, realtime/package.json
 và public/member2-assets/app.js.
-
-Nếu bản mã nguồn chưa được cập nhật, giải nén Stillnote_Hosting_Patch.zip,
-mở thư mục:
-    stillnote-patch/files/stillnote/NoteManager_TV2_UuTien_Da_Ghep_TV3/
-Chép toàn bộ nội dung bên trong vào thư mục Laravel local, chọn thay
-thế các file trùng tên. Sao lưu mã nguồn cũ trước khi thực hiện.
-Bỏ qua thư mục files/public_html và không chạy apply.php trên local.
-Nếu bản nộp đã ghép bản vá thì bỏ qua thao tác này.
 
 Bước 2: Cài đặt thư viện
 -----------------------
